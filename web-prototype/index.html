@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тестовый режим: Текущая область в Яндекс.Навигаторе (Офлайн GeoJSON + iPhone)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>Тестовый режим: «Область в поездке»</h1>
+        <p class="subtitle">Офлайн-определение субъекта РФ по GPS (83 региона GeoJSON) + превью HUD и iPhone Dynamic Island</p>
+      </div>
+      <div class="topbar-badge" id="engine-status">Загрузка GeoJSON…</div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="map-panel">
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="route-select">Маршрут:</label>
+          <select id="route-select">
+            <option value="m11">М-11: Москва → Санкт-Петербург</option>
+            <option value="m4">М-4: Ростов-на-Дону → Сочи</option>
+            <option value="m12">М-12: Казань → Москва</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <button type="button" id="play-btn" class="btn btn-primary">▶ Старт поездки</button>
+          <button type="button" id="step-btn" class="btn btn-secondary">Шаг →</button>
+          <button type="button" id="reset-btn" class="btn btn-secondary">↺ В начало</button>
+        </div>
+
+        <div class="control-group">
+          <label for="speed-select">Скорость:</label>
+          <select id="speed-select">
+            <option value="1">1× (плавно)</option>
+            <option value="4" selected>4× (тест)</option>
+            <option value="10">10× (быстро)</option>
+          </select>
+          <label class="checkbox-label">
+            <input type="checkbox" id="hysteresis-toggle" checked>
+            Гистерезис (2 точки)
+          </label>
+        </div>
+      </div>
+
+      <div class="progress-row">
+        <label for="route-scrubber" class="sr-only">Позиция на маршруте</label>
+        <input type="range" id="route-scrubber" min="0" max="100" value="0">
+        <span id="telemetry-readout" class="telemetry-text">55.7520, 37.6170 · 0%</span>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="map-canvas" width="840" height="520" aria-label="Интерактивная офлайн-карта границ регионов России"></canvas>
+        <div class="map-hint">Кликните в любую точку карты, чтобы мгновенно проверить определение области по координатам.</div>
+      </div>
+    </section>
+
+    <aside class="preview-column">
+      <section class="device-card">
+        <div class="card-header">
+          <h2>iPhone + Яндекс.Навигатор (превью)</h2>
+          <span class="pill-offline">Офлайн · 0 запросов в сеть</span>
+        </div>
+
+        <div class="iphone-frame" aria-live="polite">
+          <div class="dynamic-island" id="dynamic-island">
+            <span class="di-dot" aria-hidden="true"></span>
+            <span class="di-region" id="di-region-name">Определение…</span>
+            <span class="di-tag">LIVE</span>
+          </div>
+
+          <div class="boundary-banner" id="boundary-banner" hidden>
+            <strong id="banner-title">Вы въехали в новую область</strong>
+            <span id="banner-sub"></span>
+          </div>
+
+          <div class="navi-hud">
+            <div class="navi-maneuver">
+              <div class="maneuver-arrow" aria-hidden="true">↑</div>
+              <div>
+                <div class="maneuver-dist" id="hud-dist">Прямо 12 км</div>
+                <div class="maneuver-road" id="hud-road">Трасса</div>
+              </div>
+            </div>
+
+            <div class="region-hud-pill" title="Наша новая фича: текущая область">
+              <span class="region-label">Область сейчас:</span>
+              <strong id="hud-region-name">—</strong>
+            </div>
+
+            <div class="navi-status-panel" title="Аналог StatusPanelImpl.setTextContent(text, boldText)">
+              <span id="status-panel-text">Движение по маршруту</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="log-card">
+        <div class="card-header">
+          <h2>Журнал пересечения границ</h2>
+          <span id="perf-readout" class="muted-sm">Поиск: &lt; 1 мс</span>
+        </div>
+        <ul id="crossing-log" class="crossing-log" aria-live="polite"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <script src="regions-data.js"></script>
+  <script src="region-detector.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

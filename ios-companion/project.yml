@@ -1,0 +1,52 @@
+name: RegionCompanion
+options:
+  bundleIdPrefix: com.arekanderu
+  deploymentTarget:
+    iOS: "16.2"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGNING_ALLOWED: "NO"
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGN_IDENTITY: ""
+    DEVELOPMENT_TEAM: ""
+targets:
+  RegionCompanion:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.2"
+    sources:
+      - path: RegionCompanion
+      - path: ../shared/data/russia-regions.geojson
+        buildPhase: resources
+    dependencies:
+      - target: RegionWidgetExtension
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.arekanderu.regioncompanion
+        GENERATE_INFOPLIST_FILE: "YES"
+        INFOPLIST_KEY_CFBundleDisplayName: "Область в поездке"
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: "YES"
+        INFOPLIST_KEY_UILaunchScreen_Generation: "YES"
+        INFOPLIST_KEY_NSSupportsLiveActivities: "YES"
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Для отображения текущей области во время поездки"
+        INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription: "Для обновления области в Dynamic Island поверх Яндекс.Навигатора"
+        INFOPLIST_KEY_UIBackgroundModes: location
+  RegionWidgetExtension:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "16.2"
+    sources:
+      - path: RegionWidgetExtension
+      - path: RegionCompanion/RegionActivityAttributes.swift
+    info:
+      path: RegionWidgetExtension/Info.plist
+      properties:
+        CFBundleDisplayName: RegionWidgetExtension
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.arekanderu.regioncompanion.widget
+        SKIP_INSTALL: "YES"
